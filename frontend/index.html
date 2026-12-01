@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Tareas · Heap + AVL</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Gestor de Tareas</h1>
+      <p class="sub">Cola de prioridad con montículo binario · Índice con árbol AVL</p>
+    </div>
+    <div class="acciones-header">
+      <button id="btn-demo" class="secundario">Cargar ejemplo</button>
+      <button id="btn-reiniciar" class="peligro">Reiniciar</button>
+      <a href="/docs" target="_blank" class="enlace">API /docs ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Columna izquierda: acciones -->
+    <section class="columna">
+      <article class="tarjeta destacada">
+        <h2>Tarea más prioritaria <span class="etiqueta">raíz del heap</span></h2>
+        <div id="prioritaria" class="vacio">No hay tareas pendientes</div>
+        <button id="btn-completar-top">✓ Completar tarea más prioritaria</button>
+      </article>
+
+      <article class="tarjeta">
+        <h2 id="titulo-form">Agregar tarea</h2>
+        <form id="form-tarea">
+          <label>ID
+            <input type="number" id="f-id" min="1" required />
+          </label>
+          <label>Descripción
+            <input type="text" id="f-desc" maxlength="200" required />
+          </label>
+          <div class="fila">
+            <label>Prioridad
+              <select id="f-prio">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </label>
+            <label>Vence
+              <input type="date" id="f-fecha" required />
+            </label>
+          </div>
+          <div class="fila">
+            <button type="submit" id="btn-guardar">Agregar</button>
+            <button type="button" id="btn-cancelar" class="secundario oculto">Cancelar</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Buscar por ID <span class="etiqueta">árbol AVL</span></h2>
+        <form id="form-buscar" class="fila">
+          <input type="number" id="b-id" min="1" placeholder="Ej: 102" required />
+          <button type="submit">Buscar</button>
+        </form>
+        <div id="resultado-busqueda"></div>
+      </article>
+    </section>
+
+    <!-- Columna derecha: listado -->
+    <section class="columna ancha">
+      <article class="tarjeta">
+        <div class="cabecera-lista">
+          <h2>Tareas pendientes <span id="contador" class="etiqueta">0</span></h2>
+          <div class="toggle">
+            <button data-orden="prioridad" class="activo">Por prioridad</button>
+            <button data-orden="id">Por ID (inorden AVL)</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Descripción</th><th>Prioridad</th><th>Vence</th><th></th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+        <p id="lista-vacia" class="vacio">Agrega una tarea o carga el ejemplo.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Visualización de las estructuras -->
+  <section class="estructuras">
+    <article class="tarjeta">
+      <h2>Árbol AVL</h2>
+      <p class="metricas" id="metricas-avl"></p>
+      <div class="lienzo"><svg id="svg-avl"></svg></div>
+      <p class="nota">Cada nodo muestra el ID; el número pequeño es el factor de balance (debe estar entre −1 y 1).</p>
+    </article>
+    <article class="tarjeta">
+      <h2>Montículo binario</h2>
+      <p class="metricas" id="metricas-heap"></p>
+      <div id="arreglo-heap" class="arreglo"></div>
+      <div class="lienzo"><svg id="svg-heap"></svg></div>
+      <p class="nota">Arriba el arreglo interno; abajo la misma información vista como árbol. El hijo de la posición i está en 2i+1 y 2i+2.</p>
+    </article>
+  </section>
+
+  <div id="aviso" class="aviso oculto"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
