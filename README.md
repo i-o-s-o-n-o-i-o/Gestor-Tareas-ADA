@@ -8,9 +8,10 @@ Proyecto de **Análisis y Diseño de Algoritmos (ADA)**: sistema de gestión de 
 Ambas estructuras están implementadas **desde cero** en Python (sin `heapq` ni librerías de árboles).
 
 **Integrantes:**
-- Nombre 1
-- Nombre 2
-- Nombre 3
+- Geraldin Guerrero - 2436674-2724
+- Elbert Leandro 
+- Jesus Giovanny Mora
+- Maria Jose Agudo Angulo
 
 ---
 
