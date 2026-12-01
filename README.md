@@ -153,11 +153,3 @@ proyecto-ada/
 | POST | `/api/demo` | Cargar tareas de ejemplo |
 | POST | `/api/reiniciar` | Borrar todas las tareas |
 
----
-
-## Solución de problemas
-
-- **`uvicorn: command not found`** → activa el entorno virtual o usa `python -m uvicorn backend.app:app --reload`.
-- **`ModuleNotFoundError: No module named 'backend'`** → ejecuta el comando desde la carpeta raíz `proyecto-ada/`, no desde `backend/`.
-- **El puerto 8000 está ocupado** → `uvicorn backend.app:app --reload --port 8001` y abre http://localhost:8001.
-- **PowerShell no deja activar el entorno** → ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
