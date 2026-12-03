@@ -11,7 +11,7 @@ Ambas estructuras están implementadas **desde cero** en Python (sin `heapq` ni 
 - Geraldin Guerrero - 2436674-2724
 - Elbert Leandro 
 - Jesus Giovanny Mora
-- Maria Jose Agudo Angulo
+- Maria Jose Agudo Angulo 2439033-2724
 
 ---
 
