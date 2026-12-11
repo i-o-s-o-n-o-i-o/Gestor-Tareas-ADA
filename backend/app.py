@@ -73,7 +73,7 @@ def buscar_tarea(id_tarea: int):
     except TareaNoEncontrada as e:
         raise HTTPException(404, str(e))
     return ResultadoBusqueda(
-        tarea=tarea, comparaciones=pasos, altura_arbol=gestor.estado_estructuras()["avl"]["altura"]
+        tarea=tarea, comparaciones=pasos, altura_arbol=gestor.obtener_altura_avl()
     )
 
 
