@@ -28,7 +28,14 @@ class GestorTareas:
         self._avl = ArbolAVL()
         self._orden_llegada = {}  # id -> número de inserción (desempate final)
         self._contador = 0
-        self._heap = MonticuloBinario(clave=self._clave, identificador=lambda t: t.id)
+        self._heap = MonticuloBinario(
+            clave=self._clave,
+            identificador=lambda t: t.id
+        )
+
+    def obtener_altura_avl(self):
+        """Retorna la altura actual del árbol AVL."""
+        return self._avl.altura()
 
     def _clave(self, tarea):
         # min-heap: la clave más pequeña sale primero
