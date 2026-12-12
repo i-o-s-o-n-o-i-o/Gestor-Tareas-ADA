@@ -10,7 +10,7 @@ Ambas estructuras están implementadas **desde cero** en Python (sin `heapq` ni 
 **Integrantes:**
 - Geraldin Guerrero - 2436674-2724
 - Leandro Moreno Castillo - 2436884-2724
-- Jesus Giovanny Mora
+- Jesus Giovanny Mora segura - 2439620-2724
 - Maria Jose Agudo Angulo 2439033-2724
 
 ---
@@ -35,8 +35,8 @@ Ambas estructuras están implementadas **desde cero** en Python (sin `heapq` ni 
 
 ### 2. Clonar el repositorio
 ```bash
-git clone https://github.com/USUARIO/proyecto-ada.git
-cd proyecto-ada
+git clone https://github.com/i-o-s-o-n-o-i-o/Gestor-Tareas-ADA.git
+cd Gestor-Tareas-ADA
 ```
 
 ### 3. Crear y activar un entorno virtual (recomendado)
