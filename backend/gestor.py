@@ -51,14 +51,29 @@ class GestorTareas:
     # ---------------------------------------------------------------- #
     # Operaciones del sistema
     # ---------------------------------------------------------------- #
+
     def agregar(self, tarea: Tarea) -> Tarea:
         """Inserta la tarea en el AVL y en el montículo."""
         if tarea.id in self._avl:
             raise TareaDuplicada(f"Ya existe una tarea con id {tarea.id}")
-        self._contador += 1
-        self._orden_llegada[tarea.id] = self._contador
-        self._avl.insertar(tarea.id, tarea)
-        self._heap.insertar(tarea)
+
+        nuevo_orden = self._contador + 1
+        self._orden_llegada[tarea.id] = nuevo_orden
+
+        try:
+            self._avl.insertar(tarea.id, tarea)
+            self._heap.insertar(tarea)
+        except Exception:
+            if tarea.id in self._avl:
+                self._avl.eliminar(tarea.id)
+
+            if self._heap.contiene(tarea.id):
+                self._heap.eliminar(tarea.id)
+
+            self._orden_llegada.pop(tarea.id, None)
+            raise
+
+        self._contador = nuevo_orden
         return tarea
 
     def buscar(self, id_tarea: int) -> Tarea:
